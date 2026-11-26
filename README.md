@@ -2,6 +2,8 @@
 
 A modern, ground-up rebuild and enhancement of [SuperMario_refresh](https://github.com/KeatonSu/SuperMario_refresh) (originally written in Java Swing), powered by **Go** and **Ebitengine v2**.
 
+**Play Online (WebAssembly / GitHub Pages):** https://keatonsu.github.io/super-mario-go/
+
 ## What's New vs. the Legacy Java Version
 
 | Area | Legacy Java Swing | `super-mario-go` (Go + Ebitengine) |

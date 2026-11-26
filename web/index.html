@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Super Mario Bros. (Go + Ebitengine WASM)</title>
+  <title>Super Mario Bros. — Go + Ebitengine</title>
   <style>
     html, body {
       margin: 0;
@@ -12,7 +12,7 @@
       height: 100%;
       background: #0d1117;
       color: #f0f6fc;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -20,15 +20,46 @@
       overflow: hidden;
     }
     #loading {
-      font-size: 16px;
+      text-align: center;
+      padding: 24px 32px;
+      border: 2px solid #30363d;
+      border-radius: 10px;
+      background: #161b22;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+    #loading h1 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: #ff6b4a;
       letter-spacing: 1px;
+    }
+    #loading p {
+      margin: 6px 0;
+      font-size: 13px;
+      color: #8b949e;
+    }
+    .hint {
+      margin-top: 12px !important;
+      color: #58a6ff !important;
     }
   </style>
 </head>
 <body>
-  <div id="loading">Loading Super Mario Bros. (WebAssembly)...</div>
+  <div id="loading">
+    <h1>SUPER MARIO BROS. (GO + EBITENGINE)</h1>
+    <p id="status">Loading WebAssembly bundle (~6 MB compressed)...</p>
+    <p class="hint">Tip: Click the game window once to focus &amp; enable audio.</p>
+  </div>
   <script src="wasm_exec.js"></script>
   <script>
+    // Prevent browser scrolling when using arrow keys or spacebar.
+    window.addEventListener("keydown", function (e) {
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space", " "].includes(e.key)) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    const statusEl = document.getElementById("status");
     const go = new Go();
     WebAssembly.instantiateStreaming(fetch("supermario.wasm"), go.importObject)
       .then((result) => {
@@ -36,7 +67,7 @@
         go.run(result.instance);
       })
       .catch((err) => {
-        document.getElementById("loading").textContent = "Failed to load WASM: " + err;
+        statusEl.textContent = "Failed to load WASM: " + err;
       });
   </script>
 </body>
